@@ -215,72 +215,79 @@ const BADGE: Record<string, RGB> = {
   OFFICIAL: BLUE, REPORTED: GREEN, CLAIM: AMBER, "ON RECORD": MGREY,
 };
 interface Story {
-  n: number; place: string; head: string[]; body: string[]; src: string; badge: string;
+  n: number; place: string; head: string[]; body: string[]; src: string; badge: string; why?: string;
 }
 const HEROES: Story[] = [
   { n: 1, place: "GULF OF OMAN", head: ["US DISABLES SHIP", "IN IRAN BLOCKADE"],
-    body: ["CENTCOM: JET HIT STERN OF", "PACIFIC ARCHER; CREW SAFE"], src: "CENTCOM", badge: "OFFICIAL" },
+    body: ["CENTCOM: JET HIT STERN OF", "PACIFIC ARCHER; CREW SAFE"], src: "CENTCOM", badge: "OFFICIAL",
+    why: "THE BLOCKADE NOW BITES" },
   { n: 2, place: "CHINA", head: ["CHINA STOCKS LEAP", "4.2%"],
-    body: ["CSI 300 +4%, KOSPI +4.34%;", "BEST DAY IN TWO YEARS"], src: "REUTERS", badge: "REPORTED" },
-  { n: 3, place: "BRUSSELS", head: ["EU SUMMIT FAILS ON", "BUDGET DEAL"],
-    body: ["NO DEAL AFTER 12 HOURS;", "RETRY 17-18 DEC"], src: "REUTERS", badge: "REPORTED" },
+    body: ["CSI 300 +4%, KOSPI +4.34%;", "BEST DAY IN TWO YEARS"], src: "REUTERS", badge: "REPORTED",
+    why: "STATE CASH BEHIND THE RALLY" },
+  { n: 3, place: "WELLINGTON", head: ["NZ HUNG AT 65-65", "ONE SEAT SHORT"],
+    body: ["FINAL COUNT: 65-65;", "OPPORTUNITY DECIDES"], src: "ELECTORAL COMM.", badge: "OFFICIAL",
+    why: "7 SEATS HOLD THE BALANCE" },
 ];
 const MIDS: Story[] = [
-  { n: 4, place: "WELLINGTON", head: ["NZ HUNG AT 65-65"], body: ["LUXON ONE SEAT", "SHORT"],
-    src: "ELECTORAL COMM.", badge: "OFFICIAL" },
-  { n: 5, place: "BERLIN", head: ["BUNDESTAG PASSES", "\u20AC556BN"], body: ["317-260; RECORD", "DEFENCE"],
+  { n: 4, place: "BERLIN", head: ["BUNDESTAG PASSES", "€556BN"], body: ["317-260; RECORD", "DEFENCE"],
     src: "REUTERS", badge: "OFFICIAL" },
-  { n: 6, place: "MOMBASA", head: ["CULT LEADER", "GUILTY"], body: ["123 DEATHS;", "MOMBASA"],
+  { n: 5, place: "MOMBASA", head: ["CULT LEADER", "GUILTY"], body: ["123 DEATHS;", "MOMBASA"],
     src: "REUTERS", badge: "OFFICIAL" },
-  { n: 7, place: "PARIS \u2022 LONDON", head: ["CYBER HITS AFP,", "DWP"], body: ["BENEFITS OFFLINE", "AFP DARK"],
+  { n: 6, place: "PARIS • LONDON", head: ["CYBER HITS AFP,", "DWP"], body: ["BENEFITS OFFLINE", "AFP DARK"],
     src: "AP", badge: "REPORTED" },
-  { n: 8, place: "TOKYO", head: ["MALININ: 114.81!"], body: ["WORLD RECORD,", "TOKYO"],
+  { n: 7, place: "TOKYO", head: ["MALININ: 114.81!"], body: ["WORLD RECORD,", "TOKYO"],
     src: "REUTERS", badge: "OFFICIAL" },
-  { n: 9, place: "MECCA", head: ["MECCA PACT", "SEALED"], body: ["TURKEY, SAUDI,", "PAKISTAN"],
+  { n: 8, place: "MECCA", head: ["MECCA PACT", "SEALED"], body: ["TURKEY, SAUDI,", "PAKISTAN"],
     src: "AP", badge: "REPORTED" },
-  { n: 10, place: "PHILADELPHIA", head: ["1M IN THE DARK"], body: ["PARADE TO SAT;", "460 FLIGHTS AXED"],
-    src: "AP", badge: "REPORTED" },
-  { n: 11, place: "GAZA", head: ["HAMAS CHIEF'S", "SON LIVES"], body: ["DAWN STRIKE;", "FAMILY SAFE"],
+  { n: 9, place: "GAZA", head: ["HAMAS CHIEF'S", "SON LIVES"], body: ["DAWN STRIKE;", "FAMILY SAFE"],
     src: "REUTERS", badge: "REPORTED" },
-  { n: 12, place: "UGANDA", head: ["FIRST MRNA EBOLA", "TRIAL"], body: ["UGANDA; 224", "VOLUNTEERS"],
+  { n: 10, place: "UGANDA", head: ["FIRST MRNA EBOLA", "TRIAL"], body: ["UGANDA; 224", "VOLUNTEERS"],
     src: "REUTERS", badge: "OFFICIAL" },
-  { n: 13, place: "UKRAINE", head: ["155 DRONES IN", "ONE NIGHT"], body: ["110 DOWNED;", "1 KILLED"],
+  { n: 11, place: "UKRAINE", head: ["155 DRONES IN", "ONE NIGHT"], body: ["110 DOWNED;", "1 KILLED"],
     src: "AP", badge: "REPORTED" },
+  { n: 12, place: "NEW YORK", head: ["WALL ST RALLIES", "+1.60%"], body: ["7,297.49; +5.6%", "BEST SINCE APRIL"],
+    src: "AP", badge: "REPORTED" },
+  { n: 13, place: "NEW DELHI", head: ["INDIA HOUSE +50%", "SEATS TO 850"], body: ["543 TO 850; 33%", "WOMEN'S QUOTA"],
+    src: "REUTERS", badge: "OFFICIAL" },
 ];
-interface Brief { n: number; src: string; badge: string; text: string; }
+interface Brief { n: number; src: string; badge: string; text: string; region: string; }
 const BRIEFS: Brief[] = [
-  { n: 14, src: "AP", badge: "REPORTED", text: "14 AP SPAIN VOTES SUNDAY" },
-  { n: 15, src: "AP", badge: "REPORTED", text: "15 AP 26 TURTLES IN A CASE" },
-  { n: 16, src: "RTR", badge: "REPORTED", text: "16 RTR KYIV OFFERS TRUCE" },
-  { n: 17, src: "AP", badge: "CLAIM", text: "17 AP LASER DOWNS DRONE" },
-  { n: 18, src: "RTR", badge: "REPORTED", text: "18 RTR ZELENSKYY WARNS" },
-  { n: 19, src: "AP", badge: "REPORTED", text: "19 AP ESTONIA SENDS JETS" },
-  { n: 20, src: "RTR", badge: "REPORTED", text: "20 RTR PUTIN SHOWS ZIRCON" },
-  { n: 21, src: "AP", badge: "REPORTED", text: "21 AP NORSE AIRLINE FAILS" },
-  { n: 22, src: "AP", badge: "REPORTED", text: "22 AP MARQUEZ QUITS MOTOGP" },
-  { n: 23, src: "AP", badge: "REPORTED", text: "23 AP NIGER: 13 KILLED" },
-  { n: 24, src: "RTR", badge: "REPORTED", text: "24 RTR BISSAU VOTE DELAYED" },
-  { n: 25, src: "AP", badge: "REPORTED", text: "25 AP RETURN TO KHARTOUM" },
-  { n: 26, src: "AP", badge: "REPORTED", text: "26 AP JAZAN REFINERY SHUT" },
-  { n: 27, src: "RTR", badge: "CLAIM", text: "27 RTR N KOREA HALTS AID" },
-  { n: 28, src: "RTR", badge: "REPORTED", text: "28 RTR CHINA-MEXICO TALKS" },
-  { n: 29, src: "AP", badge: "REPORTED", text: "29 AP BOGOR MINERS LOST" },
-  { n: 30, src: "AP", badge: "REPORTED", text: "30 AP ALLIES REJECT TARIFF" },
-  { n: 31, src: "AP", badge: "REPORTED", text: "31 AP TRUMP PROBES GDP" },
-  { n: 32, src: "AP", badge: "REPORTED", text: "32 AP BLACK FRIDAY: $9.7BN" },
-  { n: 33, src: "AP", badge: "REPORTED", text: "33 AP QUEBEC BILL UPHELD" },
-  { n: 34, src: "RTR", badge: "REPORTED", text: "34 RTR OPENAI COUNTER-SUES" },
-  { n: 35, src: "AP", badge: "REPORTED", text: "35 AP MEXICO PROTESTS DEA" },
-  { n: 36, src: "RTR", badge: "REPORTED", text: "36 RTR BRAZIL BANK CHIEF" },
-  { n: 37, src: "AP", badge: "REPORTED", text: "37 AP DEEPEST ERUPTION" },
+  { n: 14, src: "AP", badge: "REPORTED", text: "14 AP 26 TURTLES IN A CASE", region: "EUROPE" },
+  { n: 15, src: "RTR", badge: "REPORTED", text: "15 RTR KYIV OFFERS TRUCE", region: "EUROPE" },
+  { n: 16, src: "AP", badge: "CLAIM", text: "16 AP LASER DOWNS DRONE", region: "EUROPE" },
+  { n: 17, src: "RTR", badge: "REPORTED", text: "17 RTR ZELENSKYY WARNS", region: "EUROPE" },
+  { n: 18, src: "AP", badge: "REPORTED", text: "18 AP ESTONIA SENDS JETS", region: "EUROPE" },
+  { n: 19, src: "RTR", badge: "REPORTED", text: "19 RTR PUTIN SHOWS ZIRCON", region: "EUROPE" },
+  { n: 20, src: "AP", badge: "REPORTED", text: "20 AP NORSE AIRLINE FAILS", region: "EUROPE" },
+  { n: 21, src: "AP", badge: "REPORTED", text: "21 AP MARQUEZ QUITS MOTOGP", region: "EUROPE" },
+  { n: 22, src: "AP", badge: "REPORTED", text: "22 AP ALLIES REJECT TARIFF", region: "N. AMERICA" },
+  { n: 23, src: "AP", badge: "REPORTED", text: "23 AP TRUMP PROBES GDP", region: "N. AMERICA" },
+  { n: 24, src: "RTR", badge: "REPORTED", text: "24 RTR BLACK FRIDAY $13BN", region: "N. AMERICA" },
+  { n: 25, src: "AP", badge: "REPORTED", text: "25 AP QUEBEC BILL UPHELD", region: "N. AMERICA" },
+  { n: 26, src: "RTR", badge: "REPORTED", text: "26 RTR OPENAI COUNTER-SUES", region: "N. AMERICA" },
+  { n: 27, src: "AP", badge: "REPORTED", text: "27 AP MEXICO PROTESTS DEA", region: "N. AMERICA" },
+  { n: 28, src: "UNI", badge: "REPORTED", text: "28 UNI AMAZON STRIKES: 20", region: "N. AMERICA" },
+  { n: 29, src: "AP", badge: "REPORTED", text: "29 AP JAZAN REFINERY SHUT", region: "M. EAST" },
+  { n: 30, src: "RTR", badge: "REPORTED", text: "30 RTR MSF CLINIC HIT: 2", region: "M. EAST" },
+  { n: 31, src: "AP", badge: "REPORTED", text: "31 AP NIGER: 13 KILLED", region: "AFRICA" },
+  { n: 32, src: "RTR", badge: "REPORTED", text: "32 RTR BISSAU VOTE DELAYED", region: "AFRICA" },
+  { n: 33, src: "AP", badge: "REPORTED", text: "33 AP RETURN TO KHARTOUM", region: "AFRICA" },
+  { n: 34, src: "RTR", badge: "CLAIM", text: "34 RTR N KOREA HALTS AID", region: "ASIA" },
+  { n: 35, src: "RTR", badge: "REPORTED", text: "35 RTR CHINA-MEXICO TALKS", region: "ASIA" },
+  { n: 36, src: "AP", badge: "REPORTED", text: "36 AP BOGOR MINERS LOST", region: "ASIA" },
+  { n: 37, src: "AP", badge: "REPORTED", text: "37 AP DEEPEST ERUPTION", region: "ASIA" },
+  { n: 38, src: "RTR", badge: "REPORTED", text: "38 RTR BRAZIL BANK CHIEF", region: "LATIN AM" },
+  { n: 39, src: "AJ", badge: "REPORTED", text: "39 AJ ECUADOR FLOODS: 34", region: "LATIN AM" },
 ];
 const NUMBERS: [string, string][] = [
   ["65/130", "NZ SEATS"], ["+4.2%", "CHINA STOCKS"], ["155", "DRONES"],
   ["123", "CULT DEATHS"], ["114.81", "MALININ"], ["\u20AC556BN", "BUDGET"],
+  ["15", "SHIPS HIT"],
 ];
 const CHIPS: [string, number][] = [
-  ["EUROPE", 13], ["N AMERICA", 6], ["ASIA", 5], ["AFRICA", 5],
-  ["M EAST", 4], ["OCEANIA", 2], ["LATIN AM", 2],
+  ["EUROPE", 5], ["E. EUROPE", 6], ["EAST ASIA", 4], ["SOUTH ASIA", 1],
+  ["SE ASIA", 1], ["AFRICA", 5], ["M. EAST", 5], ["N. AMERICA", 8],
+  ["LATIN AM", 2], ["OCEANIA", 2],
 ];
 
 // ---------- scenes ----------
@@ -311,6 +318,13 @@ function sceneArcher(x: number, y: number, w: number, h: number): void {
     line(bx, by, Math.round(bx + 14 * Math.cos(a)), Math.round(by + 14 * Math.sin(a)), GOLD);
   }
   disc(bx, by, 3, GOLD);
+  // distant second ship on the horizon + sun + wave lines
+  rect(s.rx(0.84), s.ry(0.30), s.rw(0.12), s.rh(0.06), [16, 42, 60]);
+  rect(s.rx(0.87), s.ry(0.26), s.rw(0.04), s.rh(0.04), [16, 42, 60]);
+  disc(s.rx(0.12), s.ry(0.12), 6, [240, 200, 120]);
+  line(s.rx(0.02), s.ry(0.80), s.rx(0.30), s.ry(0.80), [180, 210, 225]);
+  line(s.rx(0.55), s.ry(0.88), s.rx(0.85), s.ry(0.88), [180, 210, 225]);
+  line(s.rx(0.20), s.ry(0.95), s.rx(0.55), s.ry(0.95), [180, 210, 225]);
 }
 function sceneChina(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -329,23 +343,40 @@ function sceneChina(x: number, y: number, w: number, h: number): void {
   }
   for (const p of pts) disc(s.rx(p[0]), s.ry(p[1]), 2, [46, 204, 113]);
   drawText(s.rx(0.55), s.ry(0.06), "+4.2%", 3, GOLD);
-}
-function sceneEU(x: number, y: number, w: number, h: number): void {
-  const s = S(x, y, w, h);
-  rect(x, y, w, h, [31, 56, 100]);
-  const cx = s.rx(0.5), cy = s.ry(0.42), r = Math.round(h * 0.30);
-  for (let k = 0; k < 12; k++) {
-    const a = (k * Math.PI) / 6;
-    disc(Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a)), 3, GOLD);
+  // second (Shanghai) line in red + candlesticks + stars
+  const pts2 = [[0.05, 0.85], [0.25, 0.80], [0.45, 0.78], [0.65, 0.66], [0.85, 0.52], [0.95, 0.44]];
+  for (let i = 0; i + 1 < pts2.length; i++) {
+    line(s.rx(pts2[i][0]), s.ry(pts2[i][1]), s.rx(pts2[i + 1][0]), s.ry(pts2[i + 1][1]), [231, 76, 60]);
   }
-  // clock face
-  disc(cx, cy, Math.round(h * 0.16), WHITE);
-  line(cx, cy, cx, cy - Math.round(h * 0.11), INK);
-  line(cx, cy, cx + Math.round(h * 0.08), cy + Math.round(h * 0.04), INK);
-  disc(cx, cy, 2, INK);
-  // red NO DEAL banner
-  rect(x, y + Math.round(h * 0.78), w, Math.round(h * 0.22), RED);
-  centered(s.rx(0.5), y + Math.round(h * 0.80), "NO DEAL", 2, WHITE);
+  for (let i = 0; i < 4; i++) {
+    const cxp = s.rx(0.18 + i * 0.18), cyp = s.ry(0.62 - i * 0.10);
+    rect(cxp - 2, cyp - 6, 4, 12, i % 2 ? [46, 204, 113] : [231, 76, 60]);
+    line(cxp, cyp - 9, cxp, cyp + 9, i % 2 ? [46, 204, 113] : [231, 76, 60]);
+  }
+  for (const st of [[0.10, 0.06], [0.25, 0.04], [0.88, 0.05]] as const) disc(s.rx(st[0]), s.ry(st[1]), 1, WHITE);
+}
+function sceneWallSt(x: number, y: number, w: number, h: number): void {
+  const s = S(x, y, w, h);
+  rect(x, y, w, h, [20, 38, 63]);
+  // skyline silhouettes
+  const blds = [0.25, 0.45, 0.35, 0.60, 0.50, 0.40];
+  for (let i = 0; i < 6; i++) {
+    const bw = w / 6;
+    rect(Math.round(x + i * bw + 1), Math.round(y + h * (1 - blds[i]) * 0.80), Math.round(bw - 2), Math.round(h * blds[i] * 0.80), [12, 24, 38]);
+  }
+  // rising chart line
+  const pts = [[0.05, 0.80], [0.25, 0.72], [0.45, 0.66], [0.65, 0.48], [0.85, 0.30], [0.95, 0.20]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    line(s.rx(pts[i][0]), s.ry(pts[i][1]), s.rx(pts[i + 1][0]), s.ry(pts[i + 1][1]), [46, 204, 113]);
+    line(s.rx(pts[i][0]), s.ry(pts[i][1]) + 1, s.rx(pts[i + 1][0]), s.ry(pts[i + 1][1]) + 1, [46, 204, 113]);
+  }
+  // candlesticks along the rise + gold arrowhead at the end
+  for (let i = 0; i < 3; i++) {
+    const cxp = s.rx(0.22 + i * 0.24), cyp = s.ry(0.66 - i * 0.14);
+    rect(cxp - 2, cyp - 5, 4, 10, [46, 204, 113]);
+  }
+  tri(s.rx(0.95), s.ry(0.20), s.rx(0.88), s.ry(0.16), s.rx(0.88), s.ry(0.26), GOLD);
+  drawText(s.rx(0.06), s.ry(0.06), "NYSE", 2, GOLD);
 }
 function sceneNZ(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -359,6 +390,16 @@ function sceneNZ(x: number, y: number, w: number, h: number): void {
   }
   line(cx, cy - r - 4, cx, cy - r + 4, INK);
   drawText(s.rx(0.62), s.ry(0.05), "65/130", 2, NAVY);
+  // inner arc of seats (opposition) + side totals + centre aisle
+  const r2 = Math.round(h * 0.55);
+  for (let a = 0; a <= Math.PI; a += 0.05) {
+    const px3 = Math.round(cx + r2 * Math.cos(a));
+    const py3 = Math.round(cy - r2 * Math.sin(a));
+    disc(px3, py3, 3, a < Math.PI / 2 ? [120, 140, 160] : [200, 200, 195]);
+  }
+  drawText(s.rx(0.06), s.ry(0.05), "65", 2, NAVY);
+  drawText(s.rx(0.86), s.ry(0.05), "65", 2, [120, 120, 120]);
+  line(s.rx(0.50), s.ry(0.30), s.rx(0.50), s.ry(0.98), INK);
 }
 function sceneBundestag(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -372,6 +413,16 @@ function sceneBundestag(x: number, y: number, w: number, h: number): void {
   rect(s.rx(0.58), s.ry(0.84), s.rw(0.34), s.rh(0.10), RED);
   rect(s.rx(0.58), s.ry(0.00), s.rw(0.42), s.rh(0.32), SAND);
   drawText(s.rx(0.60), s.ry(0.02), "\u20AC556BN", 2, NAVY);
+  // flagpole + German flag on the roof peak
+  line(s.rx(0.50), s.ry(0.02), s.rx(0.50), s.ry(0.10), INK);
+  rect(s.rx(0.50), s.ry(0.02), s.rw(0.08), s.rh(0.02), BLACK);
+  rect(s.rx(0.50), s.ry(0.04), s.rw(0.08), s.rh(0.02), RED);
+  rect(s.rx(0.50), s.ry(0.06), s.rw(0.08), s.rh(0.02), GOLD);
+  // windows between the columns
+  for (let i = 0; i < 4; i++) rect(s.rx(0.285 + i * 0.12), s.ry(0.55), s.rw(0.03), s.rh(0.10), [160, 190, 220]);
+  // steps at the base
+  rect(s.rx(0.14), s.ry(0.80), s.rw(0.72), s.rh(0.02), [200, 200, 195]);
+  rect(s.rx(0.18), s.ry(0.82), s.rw(0.64), s.rh(0.02), [200, 200, 195]);
 }
 function sceneMackenzie(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -388,6 +439,12 @@ function sceneMackenzie(x: number, y: number, w: number, h: number): void {
   tri(s.rx(0.40), s.ry(0.52), s.rx(0.52), s.ry(0.52), s.rx(0.46), s.ry(0.62), INK);
   rect(s.rx(0.24), s.ry(0.85), s.rw(0.12), s.rh(0.06), INK);
   drawText(s.rx(0.60), s.ry(0.32), "123", 3, RED);
+  // gavel below the verdict + court columns + floor line
+  rect(s.rx(0.62), s.ry(0.78), s.rw(0.16), s.rh(0.06), [90, 60, 40]);
+  line(s.rx(0.70), s.ry(0.84), s.rx(0.80), s.ry(0.94), [90, 60, 40]);
+  rect(s.rx(0.02), s.ry(0.10), s.rw(0.05), s.rh(0.75), [200, 195, 180]);
+  rect(s.rx(0.93), s.ry(0.10), s.rw(0.05), s.rh(0.75), [200, 195, 180]);
+  line(s.rx(0.05), s.ry(0.91), s.rx(0.95), s.ry(0.91), INK);
 }
 function sceneCyber(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -404,6 +461,15 @@ function sceneCyber(x: number, y: number, w: number, h: number): void {
   line(lx + lw - 2, ly, lx + lw - 2, ly - 5, GOLD);
   line(lx + 2, ly - 5, lx + lw - 2, ly - 5, GOLD);
   drawText(s.rx(0.24), s.ry(0.62), "OFFLINE", 2, RED);
+  // warning triangle + binary digits + second small screen
+  tri(s.rx(0.10), s.ry(0.06), s.rx(0.16), s.ry(0.06), s.rx(0.13), s.ry(0.13), GOLD);
+  drawText(s.rx(0.125), s.ry(0.075), "!", 1, DARK);
+  drawText(s.rx(0.70), s.ry(0.10), "01", 1, [46, 204, 113]);
+  drawText(s.rx(0.82), s.ry(0.30), "10", 1, [46, 204, 113]);
+  drawText(s.rx(0.08), s.ry(0.80), "01", 1, [46, 204, 113]);
+  rect(s.rx(0.70), s.ry(0.76), s.rw(0.22), s.rh(0.16), [42, 42, 42]);
+  line(s.rx(0.72), s.ry(0.80), s.rx(0.88), s.ry(0.80), RED);
+  line(s.rx(0.72), s.ry(0.86), s.rx(0.84), s.ry(0.86), [46, 204, 113]);
 }
 function sceneMalinin(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -418,6 +484,14 @@ function sceneMalinin(x: number, y: number, w: number, h: number): void {
   // scoreboard
   rect(s.rx(0.06), s.ry(0.08), s.rw(0.40), s.rh(0.24), DARK);
   drawText(s.rx(0.09), s.ry(0.12), "114.81", 2, WHITE);
+  // second skater behind + skate trails + bunting along the top
+  disc(s.rx(0.72), s.ry(0.42), 3, [100, 120, 150]);
+  line(s.rx(0.72), s.ry(0.45), s.rx(0.76), s.ry(0.60), [100, 120, 150]);
+  line(s.rx(0.76), s.ry(0.60), s.rx(0.84), s.ry(0.72), [100, 120, 150]);
+  line(s.rx(0.76), s.ry(0.60), s.rx(0.68), s.ry(0.72), [100, 120, 150]);
+  line(s.rx(0.10), s.ry(0.80), s.rx(0.40), s.ry(0.70), [160, 190, 210]);
+  line(s.rx(0.55), s.ry(0.85), s.rx(0.90), s.ry(0.75), [160, 190, 210]);
+  for (let i = 0; i < 6; i++) tri(s.rx(0.08 + i * 0.15), s.ry(0.02), s.rx(0.14 + i * 0.15), s.ry(0.02), s.rx(0.11 + i * 0.15), s.ry(0.08), i % 2 ? RED : BLUE);
 }
 function sceneMecca(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -434,23 +508,33 @@ function sceneMecca(x: number, y: number, w: number, h: number): void {
   poly([[s.rx(0.38), s.ry(0.55)], [s.rx(0.62), s.ry(0.55)], [s.rx(0.62), s.ry(0.72)],
     [s.rx(0.50), s.ry(0.88)], [s.rx(0.38), s.ry(0.72)]], GOLD);
   disc(s.rx(0.50), s.ry(0.66), 3, [30, 107, 74]);
+  // crescent moon top-left + minarets + stars
+  disc(s.rx(0.08), s.ry(0.10), 4, GOLD);
+  disc(s.rx(0.10), s.ry(0.09), 3, [30, 107, 74]);
+  rect(s.rx(0.04), s.ry(0.30), s.rw(0.05), s.rh(0.45), [20, 80, 55]);
+  tri(s.rx(0.03), s.ry(0.30), s.rx(0.10), s.ry(0.30), s.rx(0.065), s.ry(0.22), [20, 80, 55]);
+  rect(s.rx(0.91), s.ry(0.30), s.rw(0.05), s.rh(0.45), [20, 80, 55]);
+  tri(s.rx(0.90), s.ry(0.30), s.rx(0.97), s.ry(0.30), s.rx(0.935), s.ry(0.22), [20, 80, 55]);
+  for (const st of [[0.50, 0.05], [0.80, 0.06], [0.20, 0.08]] as const) disc(s.rx(st[0]), s.ry(st[1]), 1, GOLD);
 }
-function sceneStorm(x: number, y: number, w: number, h: number): void {
+function sceneIndia(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
-  rect(x, y, w, h, [44, 62, 80]);
-  // house
-  rect(s.rx(0.14), s.ry(0.48), s.rw(0.34), s.rh(0.36), [20, 28, 40]);
-  tri(s.rx(0.10), s.ry(0.48), s.rx(0.31), s.ry(0.30), s.rx(0.52), s.ry(0.48), [20, 28, 40]);
-  rect(s.rx(0.24), s.ry(0.58), s.rw(0.08), s.rh(0.10), GOLD); // lit window
-  // lightning bolt
-  poly([[s.rx(0.66), s.ry(0.10)], [s.rx(0.78), s.ry(0.10)], [s.rx(0.70), s.ry(0.44)],
-    [s.rx(0.80), s.ry(0.44)], [s.rx(0.60), s.ry(0.86)], [s.rx(0.68), s.ry(0.48)],
-    [s.rx(0.58), s.ry(0.48)]], GOLD);
-  // rain
-  for (let i = 0; i < 6; i++) {
-    const rx0 = s.rx(0.06 + i * 0.14);
-    line(rx0, s.ry(0.14), rx0 - 3, s.ry(0.30), SKY);
-  }
+  rect(x, y, w, h, [235, 225, 200]);
+  // sandstone parliament facade with dome + finial
+  rect(s.rx(0.15), s.ry(0.40), s.rw(0.70), s.rh(0.45), [200, 160, 120]);
+  disc(s.rx(0.50), s.ry(0.40), Math.round(w * 0.07), [180, 140, 100]);
+  rect(s.rx(0.48), s.ry(0.08), s.rw(0.04), s.rh(0.06), [180, 140, 100]);
+  for (let i = 0; i < 5; i++) rect(s.rx(0.21 + i * 0.12), s.ry(0.48), s.rw(0.04), s.rh(0.30), WHITE);
+  // Indian flag top-left
+  line(s.rx(0.08), s.ry(0.08), s.rx(0.08), s.ry(0.30), INK);
+  rect(s.rx(0.08), s.ry(0.08), s.rw(0.10), s.rh(0.03), [255, 153, 51]);
+  rect(s.rx(0.08), s.ry(0.11), s.rw(0.10), s.rh(0.03), WHITE);
+  rect(s.rx(0.08), s.ry(0.14), s.rw(0.10), s.rh(0.03), [19, 136, 8]);
+  disc(s.rx(0.13), s.ry(0.125), 2, NAVY);
+  // "+50%" label top-right + steps
+  drawText(s.rx(0.72), s.ry(0.06), "+50%", 2, RED);
+  rect(s.rx(0.12), s.ry(0.85), s.rw(0.76), s.rh(0.03), [180, 140, 100]);
+  rect(s.rx(0.16), s.ry(0.88), s.rw(0.68), s.rh(0.03), [180, 140, 100]);
 }
 function sceneGaza(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -469,6 +553,16 @@ function sceneGaza(x: number, y: number, w: number, h: number): void {
     [s.rx(0.81), s.ry(0.44)], [s.rx(0.75), s.ry(0.32)]], [232, 168, 124]);
   line(s.rx(0.76), s.ry(0.28), s.rx(0.80), s.ry(0.34), WHITE);
   line(s.rx(0.80), s.ry(0.34), s.rx(0.87), s.ry(0.20), WHITE);
+  // sun top-left + dove top-centre + lit windows on the skyline
+  disc(s.rx(0.10), s.ry(0.12), 5, GOLD);
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4;
+    line(s.rx(0.10), s.ry(0.12), Math.round(s.rx(0.10) + 6 * Math.cos(a)), Math.round(s.ry(0.12) + 6 * Math.sin(a)), GOLD);
+  }
+  disc(s.rx(0.60), s.ry(0.08), 3, WHITE);
+  tri(s.rx(0.56), s.ry(0.08), s.rx(0.64), s.ry(0.08), s.rx(0.60), s.ry(0.14), WHITE);
+  line(s.rx(0.60), s.ry(0.08), s.rx(0.68), s.ry(0.04), WHITE);
+  for (let i = 0; i < 6; i += 2) rect(Math.round(x + i * (w / 6) + 4), Math.round(y + h * 0.70), 3, 4, GOLD);
 }
 function sceneEbola(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -483,6 +577,13 @@ function sceneEbola(x: number, y: number, w: number, h: number): void {
   // rough Uganda outline
   poly([[s.rx(0.68), s.ry(0.30)], [s.rx(0.82), s.ry(0.26)], [s.rx(0.92), s.ry(0.38)],
     [s.rx(0.88), s.ry(0.58)], [s.rx(0.74), s.ry(0.66)], [s.rx(0.64), s.ry(0.48)]], GREEN);
+  // second vial below the MRNA label + red cross badge top-right
+  const vx2 = s.rx(0.36), vy2 = s.ry(0.60), vw2 = s.rw(0.12), vh2 = s.rh(0.30);
+  rect(vx2, vy2, vw2, vh2, [190, 220, 230]);
+  rect(vx2, vy2 + Math.round(vh2 * 0.5), vw2, vh2 - Math.round(vh2 * 0.5), TEAL);
+  rect(vx2 - 2, vy2 - 5, vw2 + 4, 5, DARK);
+  rect(s.rx(0.86), s.ry(0.08), s.rw(0.10), s.rh(0.05), RED);
+  rect(s.rx(0.885), s.ry(0.055), s.rw(0.05), s.rh(0.10), RED);
 }
 function sceneDrones(x: number, y: number, w: number, h: number): void {
   const s = S(x, y, w, h);
@@ -510,10 +611,19 @@ function sceneDrones(x: number, y: number, w: number, h: number): void {
   }
   // "155" label top-right; bursts are placed left/below so no ray crosses it
   drawText(s.rx(0.70), s.ry(0.06), "155", 3, GOLD);
+  // searchlight beams + houses on the ground + more stars
+  line(s.rx(0.10), s.ry(0.95), s.rx(0.30), s.ry(0.30), [200, 200, 180]);
+  line(s.rx(0.90), s.ry(0.95), s.rx(0.66), s.ry(0.32), [200, 200, 180]);
+  rect(s.rx(0.05), s.ry(0.85), s.rw(0.10), s.rh(0.10), [40, 50, 70]);
+  tri(s.rx(0.04), s.ry(0.85), s.rx(0.10), s.ry(0.78), s.rx(0.16), s.ry(0.85), [40, 50, 70]);
+  rect(s.rx(0.85), s.ry(0.85), s.rw(0.10), s.rh(0.10), [40, 50, 70]);
+  tri(s.rx(0.84), s.ry(0.85), s.rx(0.90), s.ry(0.78), s.rx(0.96), s.ry(0.85), [40, 50, 70]);
+  for (const st of [[0.05, 0.45], [0.95, 0.55], [0.60, 0.85], [0.20, 0.75]] as const) disc(s.rx(st[0]), s.ry(st[1]), 1, WHITE);
 }
 const SCENES: ((x: number, y: number, w: number, h: number) => void)[] = [
-  sceneArcher, sceneChina, sceneEU, sceneNZ, sceneBundestag, sceneMackenzie,
-  sceneCyber, sceneMalinin, sceneMecca, sceneStorm, sceneGaza, sceneEbola, sceneDrones,
+  sceneArcher, sceneChina, sceneNZ, sceneBundestag, sceneMackenzie,
+  sceneCyber, sceneMalinin, sceneMecca, sceneGaza, sceneEbola, sceneDrones,
+  sceneWallSt, sceneIndia,
 ];
 
 // ---------- world map ----------
@@ -562,7 +672,7 @@ function badgeSquare(x: number, y: number, size: number, badge: string): void {
   rect(x, y, 1, size, INK); rect(x + size - 1, y, 1, size, INK);
 }
 function storyCell(x: number, y: number, w: number, isHero: boolean, st: Story): void {
-  const sceneH = isHero ? 110 : 62;
+  const sceneH = isHero ? 88 : 50;
   const stripH = isHero ? 12 : 10;
   // scene art + border
   rect(x, y, w, sceneH, INK);
@@ -587,8 +697,13 @@ function storyCell(x: number, y: number, w: number, isHero: boolean, st: Story):
   drawLines(x, hy, st.head, headScale, INK, w, headLH, 2);
   const by = hy + headLH * 2 + (isHero ? 4 : 3);
   drawLines(x, by, st.body, bodyScale, INK, w, bodyLH, 2);
+  // hero takeaway line in red
+  let sy = by + bodyLH * 2 + 4;
+  if (isHero && st.why) {
+    drawText(x, by + bodyLH * 2 + 2, st.why, 2, RED);
+    sy = by + bodyLH * 2 + 18;
+  }
   // source line: badge square + source + badge word
-  const sy = by + bodyLH * 2 + 4;
   const sq = isHero ? 10 : 8;
   badgeSquare(x, sy, sq, st.badge);
   if (isHero) {
@@ -600,81 +715,94 @@ function storyCell(x: number, y: number, w: number, isHero: boolean, st: Story):
 
 function main(): void {
   rect(0, 0, W, H, PAPER);
-  // masthead
-  centered(W / 2, 6, "FRIDAY 27 NOVEMBER 2026", 4, INK);
-  centered(W / 2, 38, "THE WORLD IN ONE DAY - 37 STORIES, SEVEN REGIONS", 2, RED);
+  // masthead: bigger date + ticker + UTC strip
+  centered(W / 2, 3, "FRIDAY 27 NOVEMBER 2026", 5, INK);
+  centered(W / 2, 40, "THE WORLD IN ONE DAY - 39 STORIES, 10 REGIONS", 2, RED);
   line(8, 54, W - 8, 54, INK);
-  // numbers strip
+  // ticker band of top stories
+  rect(8, 56, 1008, 16, RED);
+  centered(W / 2, 58, "TOP STORIES: PACIFIC ARCHER \u2022 CHINA STOCKS \u2022 NZ COALITION \u2022 WALL ST RALLY", 2, WHITE);
+  // UTC strip: 5 verified times only
+  rect(8, 72, 1008, 18, SAND);
+  centered(W / 2, 74, "FRIDAY IN UTC: 01:00 NZ \u2022 04:00 CHINA \u2022 07:30 INDIA \u2022 08:34 UK \u2022 18:00 WALL ST", 2, INK);
+  // dark numbers panel: 7 numbers
+  rect(8, 92, 1008, 40, DARK);
   for (let i = 0; i < NUMBERS.length; i++) {
-    const cx = 8 + i * 168 + 84;
-    centered(cx, 58, NUMBERS[i][0], 3, RED);
-    centered(cx, 82, NUMBERS[i][1], 2, INK);
-    if (i > 0) line(8 + i * 168, 58, 8 + i * 168, 96, MGREY);
+    const cx = 8 + i * 144 + 72;
+    centered(cx, 94, NUMBERS[i][0], 3, GOLD);
+    centered(cx, 116, NUMBERS[i][1], 2, WHITE);
+    if (i > 0) line(8 + i * 144, 94, 8 + i * 144, 130, MGREY);
   }
-  line(8, 98, W - 8, 98, INK);
-  // region chips
+  // region chips (scale 1, one row of 10)
   let chipW = 0;
-  for (const ch of CHIPS) chipW += textW(ch[0] + " " + ch[1], 2) + 16;
-  chipW += (CHIPS.length - 1) * 8;
+  for (const ch of CHIPS) chipW += textW(ch[0] + " " + ch[1], 1) + 10;
+  chipW += (CHIPS.length - 1) * 6;
   let cx2 = Math.round((W - chipW) / 2);
   for (const ch of CHIPS) {
     const label = ch[0] + " " + ch[1];
-    const cw = textW(label, 2) + 16;
-    rect(cx2, 101, cw, 18, PAPER);
-    rect(cx2, 101, cw, 1, INK); rect(cx2, 119, cw, 1, INK);
-    rect(cx2, 101, 1, 18, INK); rect(cx2 + cw - 1, 101, 1, 18, INK);
-    drawText(cx2 + 8, 104, label, 2, INK);
-    cx2 += cw + 8;
+    const cw = textW(label, 1) + 10;
+    rect(cx2, 134, cw, 14, PAPER);
+    rect(cx2, 134, cw, 1, INK); rect(cx2, 147, cw, 1, INK);
+    rect(cx2, 134, 1, 14, INK); rect(cx2 + cw - 1, 134, 1, 14, INK);
+    drawText(cx2 + 5, 137, label, 1, INK);
+    cx2 += cw + 6;
   }
-  line(8, 122, W - 8, 122, INK);
+  line(8, 150, W - 8, 150, INK);
   // heroes
   for (let i = 0; i < 3; i++) {
-    storyCell(8 + i * 338, 126, 330, true, HEROES[i]);
+    storyCell(8 + i * 338, 154, 330, true, HEROES[i]);
   }
   // mids, 2 rows of 5
   for (let i = 0; i < 10; i++) {
     const row = Math.floor(i / 5), col = i % 5;
-    storyCell(9 + col * 203, 342 + row * 146, 193, false, MIDS[i]);
+    storyCell(9 + col * 203, 359 + row * 132, 193, false, MIDS[i]);
   }
-  // briefs + map section
-  line(8, 632, W - 8, 632, INK);
-  drawText(8, 636, "ALSO ON FRIDAY 27 NOVEMBER - 24 MORE STORIES", 2, RED);
-  for (let i = 0; i < 24; i++) {
-    const b = BRIEFS[i];
-    const col = Math.floor(i / 12), row = i % 12;
-    const bx = 8 + col * 335;
-    const by = 654 + row * 19;
-    badgeSquare(bx, by + 2, 9, b.badge);
-    if (textW(b.text, 2) > 313) truncations++;
-    drawText(bx + 13, by, b.text, 2, INK);
+  // briefs grouped by region + map section
+  line(8, 624, W - 8, 624, INK);
+  drawText(8, 628, "ALSO ON FRIDAY 27 NOVEMBER - 26 MORE STORIES", 2, RED);
+  const colRegions = [["EUROPE", "N. AMERICA"], ["M. EAST", "AFRICA", "ASIA", "LATIN AM"]];
+  for (let c = 0; c < 2; c++) {
+    const bx = 8 + c * 335;
+    let by = 646;
+    for (const region of colRegions[c]) {
+      drawText(bx, by, region, 2, RED);
+      by += 15;
+      for (const b of BRIEFS) {
+        if (b.region !== region) continue;
+        badgeSquare(bx, by + 2, 9, b.badge);
+        if (textW(b.text, 2) > 313) truncations++;
+        drawText(bx + 13, by, b.text, 2, INK);
+        by += 15;
+      }
+    }
   }
   // map panel
-  rect(678, 634, 330, 252, PAPER);
-  rect(678, 634, 330, 1, INK); rect(678, 885, 330, 1, INK);
-  rect(678, 634, 1, 252, INK); rect(1007, 634, 1, 252, INK);
-  drawText(688, 638, "WHERE IT HAPPENED", 2, RED);
-  drawMap(688, 656, 310, 178);
-  drawText(688, 856, "PINS 1-13 = PICTURED STORIES", 2, INK);
+  rect(678, 646, 330, 255, PAPER);
+  rect(678, 646, 330, 1, INK); rect(678, 900, 330, 1, INK);
+  rect(678, 646, 1, 255, INK); rect(1007, 646, 1, 255, INK);
+  drawText(688, 650, "WHERE IT HAPPENED", 2, RED);
+  drawMap(688, 668, 310, 181);
+  drawText(688, 868, "PINS 1-13 = PICTURED STORIES", 2, INK);
   // bottom box: date check + honesty + badge legend
-  rect(8, 890, 1008, 126, PAPER);
-  rect(8, 890, 1008, 1, INK); rect(8, 1015, 1008, 1, INK);
-  rect(8, 890, 1, 126, INK); rect(1015, 890, 1, 126, INK);
-  drawText(16, 892, "DATE CHECK - FRI 27 NOV 2026", 2, RED);
+  rect(8, 905, 1008, 119, PAPER);
+  rect(8, 905, 1008, 1, INK); rect(8, 1023, 1008, 1, INK);
+  rect(8, 905, 1, 119, INK); rect(1015, 905, 1, 119, INK);
+  drawText(16, 907, "DATE CHECK - FRI 27 NOV 2026", 2, RED);
   const dateLines = [
     "EVERY STORY HERE HAPPENED OR WAS FIRST REPORTED ON FRIDAY 27 NOVEMBER 2026.",
-    "LEFT OUT (EARLIER DAYS): KUWAIT STRIKE KILLS 2 ITALIANS, THU 26 NOV",
-    "DE COS NAMED ECB PRESIDENT, THU 26 NOV \u2022 DEPARDIEU TO TRIAL, THU 26 NOV",
-    "CAIRO TANKER FIRE KILLS 31, THU 26 NOV",
-    "CLAIMED: UKRAINE LASER DRONE DOWNING \u2022 N KOREA AID HALT (REPORTED)",
-    "CONFIRMED: ALL OTHER STORIES ARE WIRE-REPORTED OR OFFICIAL.",
+    "LEFT OUT: KUWAIT STRIKE \u2022 DE COS \u2022 DEPARDIEU \u2022 CAIRO TANKER \u2022 EU BUDGET \u2022",
+    "US STORM \u2022 BOK HIKE \u2022 IBIZA TANKER \u2022 KIM NUKES \u2022 HORMUZ MINES \u2022 VENEZUELA",
+    "REPEAL - ALL THU 26 NOV \u2022 MACY'S PARADE DELAY, WED 25 NOV",
+    "NOT YET HAPPENED: TAIWAN VOTE SAT 28 \u2022 VICTORIA VOTE SAT 28 \u2022 SPAIN VOTE SUN 29",
+    "CLAIMED: UKRAINE LASER \u2022 N KOREA AID HALT \u2022 CONFIRMED: ALL OTHERS WIRE-REPORTED",
   ];
   for (let i = 0; i < dateLines.length; i++) {
     if (textW(dateLines[i], 2) > 992) truncations++;
-    drawText(16, 908 + i * 15, dateLines[i], 2, INK);
+    drawText(16, 922 + i * 14, dateLines[i], 2, INK);
   }
   // badge legend
   let lx = 16;
-  const ly = 998;
+  const ly = 1008;
   lx += drawText(lx, ly, "BADGES:", 2, INK) + 8;
   for (const name of ["OFFICIAL", "REPORTED", "CLAIM", "ON RECORD"]) {
     badgeSquare(lx, ly + 2, 9, name);
