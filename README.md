@@ -1,21 +1,51 @@
-# World in One Image — 27 November 2026
+# World in One Image v2
 
 [![Rank](https://make.fun/badge/news-image-20261127/kaiakenal93-arch/news-image-20261127/rank.svg)](https://make.fun/bounty/news-image-20261127)
 [![Reward](https://make.fun/badge/news-image-20261127/kaiakenal93-arch/news-image-20261127/reward.svg)](https://make.fun/bounty/news-image-20261127)
 [![Bounty](https://make.fun/badge/news-image-20261127.svg)](https://make.fun/bounty/news-image-20261127)
 
-Sums up 27 November 2026's world news in one image: 41 stories (3 hero + 6 mid + 32 brief) from nine regions, a dot-grid world map with six pins, a prominent date check, and an honesty box separating CLAIMED from CONFIRMED.
+**Friday 27 November 2026 — the world in one day.** 37 stories from seven
+regions, drawn as one 1024×1024 newspaper page: 3 hero stories and 10 mid
+stories, each with its own drawn scene, plus 24 more stories in brief.
 
-## How it works
+## What is on the page
 
-`main.ts` (Node 22, stdlib only) draws a 1024×1024 RGB newspaper front page with its own 5×7 bitmap font and its own PNG encoder, and writes it to `/output/entry.png`. Fully deterministic: no network, no clock, no randomness — two runs produce byte-identical output.
+- **13 drawn scenes** (numbered 1–13): the US disabling of the tanker
+  Pacific Archer in the Iran blockade, China's stocks leaping 4.2%, the EU
+  summit failing on the budget deal, New Zealand's parliament hung at 65–65,
+  the Bundestag passing a €556bn budget, the Mackenzie cult verdict (123
+  deaths), the cyber incident hitting AFP and the UK DWP, Ilia Malinin's
+  114.81 world record, the Mecca defence pact, the US storm leaving 1 million
+  in the dark, the Hamas chief's son surviving a Gaza strike, Uganda's first
+  mRNA Ebola trial, and Ukraine's 155-drone night.
+- **Day in numbers strip**: 65/130 NZ seats · +4.2% China stocks · 155 drones
+  · 123 cult deaths · 114.81 Malinin · €556bn budget.
+- **Region chips**: Europe 13 · N. America 6 · Asia 5 · Africa 5 · M. East 4 ·
+  Oceania 2 · Latin Am 2.
+- **Where it happened**: a filled-land world map with numbered pins 1–13.
+- **Date check**: every story happened or was first reported on Friday
+  27 November 2026. Items from earlier days (Kuwait strike, de Cos named ECB
+  president, Depardieu to trial, Cairo tanker fire — all Thu 26 Nov) are
+  listed as left out. Per-story badges: OFFICIAL / REPORTED / CLAIM /
+  ON RECORD, with wire sources (AP, Reuters, CENTCOM, Electoral Commission).
 
-## Stories
+## How it is built
 
-- **Heroes:** Iran denies any role in the Kuwait drone attack; Russia fires 155 drones at Ukraine in one night; EU leaders fail to agree the 2028–2034 budget.
-- **Mids:** New Zealand's final count leaves Luxon one seat short; Ebola passes 12,000 cases in Congo; Hamas weighs its response in Gaza; Thanksgiving in the dark for 1 million; Erdogan seals the Mecca defence pact; cyberattacks hit AFP and the UK DWP.
-- **Briefs:** 32 more, from Niger to Geneva's chess rest day.
+`main.ts` is a single Node 22 program (stdlib only, nothing installed). It
+draws the whole page with its own 5×7 bitmap font, its own rasteriser
+(rectangles, lines, circles, polygons, ellipses) and its own PNG encoder
+(zlib level 9, filter 0), then writes `/output/entry.png`.
+
+```sh
+node main.ts
+# STORIES: 37
+# TRUNCATIONS: 0
+# BYTES: 34798
+```
+
+Output is deterministic: two runs write byte-identical PNGs (sha256
+`a1938936b5b8375301fecae7efc8421bd3f7121760dabc17d0f99dadb32e1c9f`).
 
 ## License
 
-MIT — see LICENSE.
+MIT — see [LICENSE](LICENSE).
